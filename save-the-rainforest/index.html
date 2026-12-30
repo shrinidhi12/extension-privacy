@@ -7,7 +7,7 @@
 <h2>In short</h2>
 <ul>
 <li>Nothing is sent to any store until you turn on price checks.</li>
-<li>Once they're on, each Amazon product page you open sends a short search to Walmart, and to SerpApi if you add your own key. Those companies can see which products you're looking up.</li>
+<li>Once they're on, each Amazon product page you open sends a short search to Walmart, and to SerpApi if you add your own key. The card also loads photos of the results from them. Those companies can see which products you're looking up.</li>
 <li>The publisher runs no server and receives none of your data. There are no analytics, ads or affiliate codes.</li>
 </ul>
 <h2>What it reads</h2>
@@ -15,15 +15,15 @@
 <h2>What it sends, and to whom</h2>
 <p>After you choose <b>Turn on price checks</b> on the card, or tick <b>Allow price checks</b> in settings, the extension sends a search for each product page you open. If you turn off automatic checks, it searches only when you click. The search text is the product's brand and model number, or the first words of its title.</p>
 <ul>
-<li><b>Walmart</b> (www.walmart.com) receives the search text. This can be turned off in settings, and Walmart isn't contacted while <b>Hide big box retailers</b> is on.</li>
-<li><b>SerpApi</b> (serpapi.com), which returns Google Shopping results, receives the search text and your SerpApi key, but only if you add a key. With direct store links on, it also receives a follow-up request for the best match. When you add a key, on the key page or in settings, your key is sent to SerpApi to confirm it works and show how many searches you have left; nothing else from that reply is kept.</li>
+<li><b>Walmart</b> (www.walmart.com) receives the search text. Photos of its results are loaded from Walmart's image server (walmartimages.com). This can be turned off in settings, and Walmart isn't contacted while <b>Hide big box retailers</b> is on.</li>
+<li><b>SerpApi</b> (serpapi.com), which returns Google Shopping results, receives the search text and your SerpApi key, but only if you add a key. With direct store links on, it also receives a follow-up request for the best match. Photos of those results are loaded from SerpApi's copies, not from Google; those requests don't include your key. When you add a key, on the key page or in settings, your key is sent to SerpApi to confirm it works and show how many searches you have left; nothing else from that reply is kept.</li>
 </ul>
-<p>Like any website you contact, they also receive your IP address and basic browser information. The extension sends these requests without cookies, over HTTPS. It doesn't send the Amazon product ID, the Amazon price, or anything about your Amazon account. Walmart's and SerpApi's own privacy policies cover what they do with a search.</p>
+<p>Like any website you contact, they also receive your IP address and basic browser information. The extension sends these requests, including the ones for photos, without cookies, over HTTPS. Photos are loaded only while the card is open, not while it's minimized. It doesn't send the Amazon product ID, the Amazon price, or anything about your Amazon account. Walmart's and SerpApi's own privacy policies cover what they do with a search.</p>
 <p>The card also shows links to other stores. A store receives something only if you click its link, which opens that store's search page for the product.</p>
 <h2>What it saves</h2>
 <p>These stay on your computer:</p>
 <ul>
-<li>Results of recent checks: the Amazon product ID, the Amazon price, the matches found and the time. They're reused for up to 12 hours, then deleted the next time the extension runs.</li>
+<li>Results of recent checks: the Amazon product ID, the Amazon price, the matches found, the web addresses of their photos and the time. They're reused for up to 12 hours, then deleted the next time the extension runs.</li>
 <li>Your SerpApi key, if you add one, and a count of the searches it used this month.</li>
 <li>When you turned on price checks, whether the card is minimized, and when to try Walmart again if it asked for a human check.</li>
 </ul>
